@@ -10,6 +10,7 @@ Each note states the block it was read at and lists the contracts and transactio
 
 | Date | Note | What it covers |
 |---|---|---|
+| 2026-12-21 | [CARRY on Morpho, collateral that only approved addresses can receive](cases/2026-12-carry-whitelist-morpho.md) | A token that only moves to whitelisted addresses, posted against 1.79M of USDC debt, what a simulated transfer out of Morpho returns, and the open question of who could liquidate |
 | 2026-11-25, updated 2026-12-18 | [PT-USD3 on Morpho, two unwinds and a closed exit](cases/2026-11-pt-usd3-unwind-morpho.md) | Two unwinds of six hours in November with no liquidation, an exit through the underlying that stayed at zero, and how 19.08M of the 21.75M of debt open at maturity closed in thirty hours |
 | 2026-12-11 | [PT-reUSD at maturity on Morpho, where the debt went](cases/2026-12-pt-reusd-maturity-morpho.md) | 96.81M of debt open at maturity, two thirds repaid in a day with no liquidation, and how much of it was borrowed again against the next PT and against reUSD |
 | 2026-11-23 | [How old the prices Aave uses are, Ethereum Core](cases/2026-11-aave-price-age.md) | How long before the block each Chainlink answer behind Aave V3 Core was written, which collateral rides on the two stablecoin answers that are written once a day, and how much of the supply that is |
