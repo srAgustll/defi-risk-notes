@@ -1,6 +1,6 @@
 # PT-USD3 on Morpho, two unwinds and a closed exit
 
-Read from Ethereum block 26,450,579 on 19 November 2026 to block 26,489,733 on 25 November, one reading every six hours. Updated on 10 December and at maturity, with a last reading at block 26,655,332 on 18 December.
+Read from Ethereum block 26,450,579 on 19 November 2026 to block 26,489,733 on 25 November, one reading every six hours. Updated on 10 December, at maturity with a reading at block 26,655,332 on 18 December, and on 24 December at block 26,699,812.
 
 ## Summary
 
@@ -62,13 +62,26 @@ Read at seven blocks, from 16 December at 00.00 UTC to 18 December at 06.06 UTC.
 
 So the question of 10 December has an answer. Of the 21.75M of debt open at maturity, 19.08M closed in the thirty hours after it with no liquidation, while the exit of the underlying stayed closed. 2.67M is still open.
 
+## Update, 24 December, where the debt went
+
+Read at block 26,699,812 on 24 December, together with every Morpho borrow and repay between maturity at block 26,646,332 and block 26,655,332, thirty hours later.
+
+- Most of the debt did not close. It moved. In those thirty hours 59 addresses repaid 19.11M in the three PT markets. 16 of them borrowed 20.33M in the same hours in the two Morpho markets that take USD3 itself as collateral. Those 16 account for 17.62M of the 19.11M repaid.
+- Three of them borrowed against USD3 the same amount they repaid against the PT, to the dollar. The amounts are 3,937,151, 1,357,299 and 249,958.
+- Debt against USD3 was 15.99M at maturity, 32.97M thirty hours later and 39.26M on 24 December. USD3 held in Morpho went from 15.48M to 31.78M and then 37.79M, which is 39.7% of all the USD3 that exists.
+- The exit through USD3 is still closed. At eleven blocks between 1 and 24 December the most it could pay out at once was 8 USDC, against 114.04M of assets.
+- Both USD3 markets have a liquidation threshold of 91.5%, which gives a liquidator a bonus of 2.6%. The USDC market prices USD3 at its redemption value, 1.1982.
+- I asked two aggregators what a sale of USD3 for USDC returns. 100,000 USD3 returns 2.0% less than the redemption value and 250,000 returns 2.7% less, on both. For 500,000 one quotes 23.5% less and the other refuses the trade for the size of the loss. For 1M and for 5M the one that answers returns about 0.46M USDC in total.
+
+So the collateral changed and the exit did not. 39.26M of debt now sits against a token that cannot be redeemed and that the market takes at a discount smaller than the liquidation bonus only up to about 250,000 units at a time.
+
 ## What this does not say
 
-An unwind with no liquidation is not stress. It says the borrowers who left found the USDC to repay. It does not say how they found it with the exit through USD3 at zero the whole time. That is the part I have not read yet.
+An unwind with no liquidation is not stress. It says the borrowers who left found the USDC to repay. It does not say how they found it with the exit through USD3 at zero the whole time. The update of 24 December reads it for the thirty hours after maturity. Most of it was borrowed against USD3. The update does not say those positions are close to liquidation, I did not read their health.
 
 ## Limits
 
-Readings every six hours until 25 November, so the windows are known to six hours. Within each window the events give the block. The event logs come from one node. Their net totals match the readings of the three nodes to the unit for collateral, PT supply and USD3 assets, and to within the interest accrued for debt. I followed the positions of the named addresses only at the reading blocks. I did not look at who holds USD3, where the USDC went after it left, or why. For maturity I read balances and liquidations only, so I do not yet know where the USDC that repaid the 19.08M came from.
+Readings every six hours until 25 November, so the windows are known to six hours. Within each window the events give the block. The event logs come from one node. Their net totals match the readings of the three nodes to the unit for collateral, PT supply and USD3 assets, and to within the interest accrued for debt. I followed the positions of the named addresses only at the reading blocks. I did not look at who holds USD3, where the USDC went after it left, or why. For maturity I read balances and liquidations only, and the update of 24 December adds the borrows and repays of those thirty hours. The sale figures are quotes from aggregators at one moment, not trades, and I did not look at each pool. I did not read the health of the positions against USD3.
 
 ## Method
 
@@ -79,3 +92,4 @@ Readings every six hours until 25 November, so the windows are known to six hour
 - For both windows, `SupplyCollateral`, `WithdrawCollateral`, `Borrow`, `Repay` and `Liquidate` logs from Morpho and `Transfer`, `Deposit` and `Withdraw` logs from PT and USD3, in 80 block requests to the drpc node.
 - For the update, `Liquidate` logs of the three markets from block 26,489,733 to block 26,601,661, read on the public Tenderly and MEV Blocker nodes with the same result. The position before and after the liquidation was read on Tenderly and Blast.
 - For maturity, the same calls at blocks 26,639,153, 26,646,033, 26,646,332, 26,646,631, 26,647,529, 26,648,170 and 26,655,332 on the public Tenderly and MEV Blocker nodes, equal at every block. `Liquidate` logs of the three markets between the first and the last of those blocks on both nodes. As a control, the same request without the market filter returns the known events of other markets on each node.
+- For the update of 24 December, `market` of the two USD3 markets (`0xe3df58f9…`, `0xd10718e2…`) and USD3 `balanceOf` Morpho at blocks 26,639,153, 26,646,332, 26,655,332 and 26,699,812, and USD3 `availableWithdrawLimit` at eleven blocks from 26,533,000 to 26,699,812, on the public MEV Blocker and Tenderly nodes with the same result. All `Borrow` and `Repay` logs of Morpho from block 26,646,333 to block 26,655,332 on both nodes, with the same addresses and totals on each. Sale quotes from the KyberSwap and ParaSwap aggregators on 24 December at 11.16 UTC.
