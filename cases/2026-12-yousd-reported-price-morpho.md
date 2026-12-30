@@ -30,6 +30,14 @@ How does a loss larger than 0.1% reach the price?
 
 The limit protects the market from a wrong number. A mistaken or hostile update cannot move the price far in one step. The same limit means that if the assets behind yoUSD lost more than 0.1% in a day, the true price could not be written until the owner changed the limit, which takes 48 hours. In that time Morpho would keep valuing the collateral at the old price and the positions at 85% would not be liquidated. I could not tell from the chain what the plan is for that case.
 
+## Update, 30 December
+
+Read at block 26,741,945 on 30 December at 08.32 UTC.
+
+Most of this position has left, and the vault paid it. Between blocks 26,732,732 and 26,733,735, on 29 December from 01.35 to 04.57 UTC, 8.17M yoUSD was burned in nine transfers. The vault's total assets went from 12.44M to 3.65M USDC and the USDC held at the contract from 4.60M to 0.29M. Debt in the market fell from 9.57M to 2.91M.
+
+At the block read the market holds 3.32M yoUSD, 98.4% of the supply on Ethereum, against 2.90M of debt. The way the price is set has not changed.
+
 ## What this does not say
 
 It does not say yoUSD is short of assets. I did not look at where the vault holds the 83% that is not at the contract, so I have nothing to say about it. It does not say the design is wrong. A reported price with a tight limit is a known way to price a vault that works across chains, and the lender here is a vault built for this collateral whose curator may have the answer. It says that the market's price and the market's lender both sit close to the issuer, and that the debt has more than doubled in twelve days.
@@ -48,3 +56,4 @@ One block for the state, sixteen days for the events. I read the oracle's code a
 - Every call on two public nodes with the same result on both.
 - All logs of the market from block 26,576,175 to block 26,693,592, read on the public MEV Blocker and Tenderly nodes, 703 events, identical on both.
 - YO documentation at docs.yo.xyz.
+- For the update, `market` of the yoUSD market, and yoUSD `totalSupply`, `totalAssets`, `balanceOf` Morpho and USDC `balanceOf` the vault at ten blocks from 26,693,592 to 26,741,945, and the `Transfer` logs of yoUSD to the zero address from block 26,732,000 to block 26,734,000, with the same result on the public MEV Blocker and Tenderly nodes.
