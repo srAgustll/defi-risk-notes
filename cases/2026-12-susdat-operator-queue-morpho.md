@@ -1,6 +1,6 @@
 # sUSDat on Morpho, an exit that waits for an operator and a fee that changes with the hour
 
-Read at Ethereum block 26,700,667 on 24 December 2026 at 13.55 UTC, with earlier readings on 21, 22 and 23 December. Updated on 30 December with what happened over Christmas, in the section before the limits.
+Read at Ethereum block 26,700,667 on 24 December 2026 at 13.55 UTC, with earlier readings on 21, 22 and 23 December. Updated on 30 and 31 December with what happened over Christmas, in the sections before the limits.
 
 ## Summary
 
@@ -50,6 +50,13 @@ So the question has a first answer for a holiday week. For five days and fifteen
 
 I do not know why. The vault holds less USDat than the queue asks for and the code skips a request in that case, but I did not check whether the operator tried. The issuer may have published a holiday schedule that I did not look for. The three markets still carry 2.09M of debt, and the PT matures on 14 January.
 
+## Update, 31 December
+
+Read at block 26,749,420 on 31 December at 09.38 UTC.
+
+- On 30 December at 15.02 and 15.04 UTC the operator processed 16 requests, 1.00M sUSDat paid as 1.06M USDat. The gap since the last processed request was five days and twenty-two hours.
+- The queue held 3.08M sUSDat just before and 2.08M just after. It holds 2.45M at the block read.
+
 ## Limits
 
 I did not read the issuer's documentation, so everything here comes from the verified code and the chain. I did not look at what the module holds or how its value is computed. I did not decode the oracle of the USDC market or the oracle of the PT market, I only compared their output with the redemption value. I did not read the health of each position on chain. Seven days is a short window for the modes and it includes one weekend. I did not see a request skipped for lack of USDat, I read that the code does it.
@@ -64,3 +71,4 @@ I did not read the issuer's documentation, so everything here comes from the ver
 - Earlier readings at blocks 26,679,305, 26,686,465, 26,690,045 and 26,693,625. `Transfer` logs to the zero address between the second and the third.
 - Every call on two public nodes with the same result on both.
 - For the update, the same reads at twelve blocks from 26,700,667 to 26,741,945, the mode logs of sUSDat and every log of the queue contract from block 26,729,400 to block 26,741,945, with the same result on the public MEV Blocker and Tenderly nodes.
+- For the update of 31 December, every log of the queue contract from block 26,741,946 to block 26,749,420 and the sUSDat held by the queue at blocks 26,743,881, 26,743,895 and 26,749,420, with the same result on both nodes.
